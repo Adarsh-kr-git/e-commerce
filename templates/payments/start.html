@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Payment | UrbanCart{% endblock %}
+{% block content %}
+<section class="page-shell">
+    <p class="micro">Payment</p>
+    <h1>Choose payment method</h1>
+    <form method="post" class="panel payment-options">
+        {% csrf_token %}
+        <label><input type="radio" name="provider" value="cod" checked> Cash on delivery / demo payment</label>
+        <label><input type="radio" name="provider" value="stripe"> Stripe placeholder</label>
+        <label><input type="radio" name="provider" value="razorpay"> Razorpay placeholder</label>
+        <p>Total due: <strong>${{ order.total }}</strong></p>
+        <button class="btn primary" type="submit">Pay securely</button>
+    </form>
+</section>
+{% endblock %}

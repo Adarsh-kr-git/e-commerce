@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Payment Success | UrbanCart{% endblock %}
+{% block content %}
+<section class="success-panel">
+    <p class="micro">Success</p>
+    <h1>Payment received.</h1>
+    <p>Order #{{ order.id }} is now processing.</p>
+    <a class="btn primary" href="{{ order.get_absolute_url }}">Track order</a>
+</section>
+{% endblock %}

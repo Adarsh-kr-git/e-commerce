@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Contact | UrbanCart{% endblock %}
+{% block content %}
+<section class="page-shell">
+    <p class="micro">Contact</p>
+    <h1>Contact us</h1>
+    <form method="post" class="panel form-grid">
+        {% csrf_token %}
+        <label>Name <input name="name" required></label>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Message <textarea name="message" rows="5" required></textarea></label>
+        <button class="btn primary" type="submit">Send message</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Order #{{ order.id }} | UrbanCart{% endblock %}
+{% block content %}
+<section class="page-shell">
+    <p class="micro">Tracking</p>
+    <h1>Order #{{ order.id }}</h1>
+    <div class="panel">
+        <p>Status: <strong>{{ order.status|title }}</strong></p>
+        <p>Tracking: <strong>{{ order.tracking_number|default:'Not assigned yet' }}</strong></p>
+        {% for item in order.items.all %}
+            <p>{{ item.quantity }} x {{ item.product.name }} - ${{ item.line_total }}</p>
+        {% endfor %}
+        <a class="btn" href="{% url 'invoice' order.id %}">View invoice</a>
+    </div>
+</section>
+{% endblock %}

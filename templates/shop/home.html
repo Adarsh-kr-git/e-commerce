@@ -1,0 +1,58 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}UrbanCart | Shop{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Fresh picks for everyday living</p>
+        <h1>Shop useful, stylish essentials in one place.</h1>
+        <p>Discover electronics, fashion, home goods, and self-care favorites with a clean checkout flow.</p>
+        <a class="button primary" href="#products">Browse products</a>
+    </div>
+</section>
+
+<section class="toolbar" id="products">
+    <form class="search-form" method="get">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search products" aria-label="Search products">
+        {% if active_category %}
+            <input type="hidden" name="category" value="{{ active_category }}">
+        {% endif %}
+        <button class="button" type="submit">Search</button>
+    </form>
+    <div class="category-tabs" aria-label="Product categories">
+        <a class="{% if not active_category %}active{% endif %}" href="{% url 'home' %}#products">All</a>
+        {% for value, label in categories %}
+            <a class="{% if active_category == value %}active{% endif %}" href="?category={{ value }}#products">{{ label }}</a>
+        {% endfor %}
+    </div>
+</section>
+
+{% if featured_products %}
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">Featured</p>
+        <h2>Customer favorites</h2>
+    </div>
+    <div class="product-grid compact">
+        {% for product in featured_products %}
+            {% include 'shop/product_card.html' with product=product %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">Catalog</p>
+        <h2>All products</h2>
+    </div>
+    <div class="product-grid">
+        {% for product in products %}
+            {% include 'shop/product_card.html' with product=product %}
+        {% empty %}
+            <p class="empty-state">No products matched your search.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

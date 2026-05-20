@@ -1,0 +1,47 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Cart | UrbanCart{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Your bag</p>
+    <h1>Shopping cart</h1>
+</section>
+
+{% if items %}
+<section class="cart-layout">
+    <div class="cart-list">
+        {% for item in items %}
+        <article class="cart-item">
+            <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}">
+            <div>
+                <h2>{{ item.product.name }}</h2>
+                <p>${{ item.product.price }} each</p>
+                <form method="post" action="{% url 'update_cart' item.product.id %}" class="quantity-form">
+                    {% csrf_token %}
+                    <input name="quantity" type="number" min="0" max="{{ item.product.stock }}" value="{{ item.quantity }}">
+                    <button class="button" type="submit">Update</button>
+                </form>
+            </div>
+            <strong>${{ item.line_total }}</strong>
+        </article>
+        {% endfor %}
+    </div>
+    <aside class="summary">
+        <h2>Order summary</h2>
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <strong>${{ total }}</strong>
+        </div>
+        <p>Taxes and shipping are calculated after checkout in a real payment integration.</p>
+        <a class="button primary full" href="{% url 'checkout' %}">Checkout</a>
+    </aside>
+</section>
+{% else %}
+<section class="empty-panel">
+    <h2>Your cart is empty.</h2>
+    <p>Add a few products and they will appear here.</p>
+    <a class="button primary" href="{% url 'home' %}">Start shopping</a>
+</section>
+{% endif %}
+{% endblock %}

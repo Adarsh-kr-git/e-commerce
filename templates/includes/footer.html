@@ -1,0 +1,11 @@
+<footer class="site-footer">
+    <div>
+        <h2>UrbanCart</h2>
+        <p>Production-ready Django ecommerce starter with clean templates you can edit later.</p>
+    </div>
+    <form method="post" action="{% url 'newsletter' %}" class="newsletter-form">
+        {% csrf_token %}
+        <input type="email" name="email" placeholder="Email for offers" required>
+        <button class="btn primary" type="submit">Subscribe</button>
+    </form>
+</footer>

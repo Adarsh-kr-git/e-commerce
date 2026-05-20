@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-shell">
+    <p class="micro">Admin dashboard</p>
+    <h1>Store analytics</h1>
+    <div class="dashboard-grid">
+        <div class="panel stat"><span>Revenue</span><strong>${{ revenue }}</strong></div>
+        <div class="panel stat"><span>Orders</span><strong>{{ orders_count }}</strong></div>
+        <div class="panel stat"><span>Products</span><strong>{{ products_count }}</strong></div>
+    </div>
+    <div class="panel table-list">
+        <h2>Recent orders</h2>
+        {% for order in recent_orders %}<a href="{{ order.get_absolute_url }}">#{{ order.id }} · {{ order.status }} · ${{ order.total }}</a>{% endfor %}
+    </div>
+</section>
+{% endblock %}

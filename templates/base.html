@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{% block meta_description %}UrbanCart is a modern Django ecommerce platform demo.{% endblock %}">
+    <title>{% block title %}UrbanCart{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pages/store.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% include 'includes/navbar.html' %}
+    {% include 'includes/messages.html' %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    {% include 'includes/footer.html' %}
+    <script src="{% static 'js/store.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

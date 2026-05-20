@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}UrbanCart | Modern Ecommerce{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="micro">Premium commerce starter</p>
+        <h1>Everything you need to launch a modern online store.</h1>
+        <p>Browse products, manage your cart, checkout, track orders, and run admin operations from a scalable Django foundation.</p>
+        <div class="hero-actions">
+            <a class="btn primary" href="{% url 'product_list' %}">Shop now</a>
+            <a class="btn ghost" href="{% url 'register' %}">Create account</a>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <div class="section-title">
+        <p class="micro">Categories</p>
+        <h2>Shop by department</h2>
+    </div>
+    <div class="category-grid">
+        {% for category in categories %}
+        <a class="category-tile" href="{% url 'product_list' %}?category={{ category.id }}">
+            <span>{{ category.name }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="band">
+    <div class="section-title">
+        <p class="micro">Featured</p>
+        <h2>Popular products</h2>
+    </div>
+    <div class="product-grid">
+        {% for product in featured_products %}
+            {% include 'includes/product_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+
+<section class="split-band">
+    <div>
+        <p class="micro">Flash sales</p>
+        <h2>Limited-time prices</h2>
+        <p>Use coupon <strong>WELCOME10</strong> at cart for a demo discount.</p>
+    </div>
+    <div class="product-grid small">
+        {% for product in flash_products %}
+            {% include 'includes/product_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+
+<section class="testimonials">
+    <article><strong>“Fast, clean, and editable.”</strong><span>Template structure makes customization simple.</span></article>
+    <article><strong>“Backend is practical.”</strong><span>Orders, products, coupons, and dashboard are ready.</span></article>
+    <article><strong>“Runs locally.”</strong><span>SQLite dev mode starts quickly in VS Code.</span></article>
+</section>
+{% endblock %}

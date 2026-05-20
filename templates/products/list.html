@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Shop | UrbanCart{% endblock %}
+{% block content %}
+<section class="shop-layout">
+    <aside class="filters panel">
+        <h1>Shop</h1>
+        <form method="get" class="form-grid">
+            {{ form.as_p }}
+            <button class="btn primary" type="submit">Apply filters</button>
+        </form>
+    </aside>
+    <div>
+        <div class="shop-topbar">
+            <p>{{ page_obj.paginator.count }} products</p>
+            <input id="suggest-search" type="search" placeholder="Quick search suggestions">
+            <div id="suggestions" class="suggestions"></div>
+        </div>
+        <div class="product-grid">
+            {% for product in page_obj %}
+                {% include 'includes/product_card.html' %}
+            {% empty %}
+                <p class="panel">No products found.</p>
+            {% endfor %}
+        </div>
+        <nav class="pagination">
+            {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+        </nav>
+    </div>
+</section>
+{% endblock %}

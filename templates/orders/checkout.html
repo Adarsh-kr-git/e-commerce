@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | UrbanCart{% endblock %}
+{% block content %}
+<section class="checkout-layout">
+    <form method="post" class="panel form-grid">
+        <p class="micro">Checkout</p>
+        <h1>Shipping and billing</h1>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn primary" type="submit">Continue to payment</button>
+    </form>
+    <aside class="summary panel">
+        <h2>Order summary</h2>
+        {% for item in items %}
+            <p><span>{{ item.quantity }} x {{ item.product.name }}</span><strong>${{ item.line_total }}</strong></p>
+        {% endfor %}
+        <p class="total"><span>Total</span><strong>${{ total }}</strong></p>
+    </aside>
+</section>
+{% endblock %}

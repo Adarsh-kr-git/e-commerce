@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Payment Failed | UrbanCart{% endblock %}
+{% block content %}
+<section class="success-panel">
+    <p class="micro">Payment failed</p>
+    <h1>Something went wrong.</h1>
+    <a class="btn primary" href="{% url 'payment_start' order.id %}">Try again</a>
+</section>
+{% endblock %}

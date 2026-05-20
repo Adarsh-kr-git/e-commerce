@@ -1,0 +1,38 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ product.name }} | UrbanCart{% endblock %}
+
+{% block content %}
+<section class="product-detail">
+    <div class="detail-image">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+    </div>
+    <div class="detail-copy">
+        <p class="eyebrow">{{ product.get_category_display }}</p>
+        <h1>{{ product.name }}</h1>
+        <p class="detail-price">${{ product.price }}</p>
+        <p>{{ product.description }}</p>
+        <p class="stock">{{ product.stock }} in stock</p>
+        <form method="post" action="{% url 'add_to_cart' product.id %}" class="detail-cart-form">
+            {% csrf_token %}
+            <label for="quantity">Quantity</label>
+            <input id="quantity" name="quantity" type="number" min="1" max="{{ product.stock }}" value="1">
+            <button class="button primary" type="submit">Add to cart</button>
+        </form>
+    </div>
+</section>
+
+{% if related_products %}
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">More like this</p>
+        <h2>Related products</h2>
+    </div>
+    <div class="product-grid compact">
+        {% for product in related_products %}
+            {% include 'shop/product_card.html' with product=product %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

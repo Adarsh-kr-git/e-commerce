@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} | UrbanCart{% endblock %}
+{% block content %}
+<section class="product-detail">
+    <div class="gallery">
+        <img id="main-product-image" src="{{ product.image_url }}" alt="{{ product.name }}">
+        <div class="thumbs">
+            <button type="button" data-image="{{ product.image_url }}"><img src="{{ product.image_url }}" alt=""></button>
+            {% for image in product.gallery.all %}
+                <button type="button" data-image="{{ image.image_url }}"><img src="{{ image.image_url }}" alt="{{ image.alt_text }}"></button>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="product-copy">
+        <p class="micro">{{ product.category.name }}{% if product.brand %} / {{ product.brand.name }}{% endif %}</p>
+        <h1>{{ product.name }}</h1>
+        <p class="price">${{ product.price }}</p>
+        <p>{{ product.description }}</p>
+        <p class="rating">★ {{ product.rating }} rating · {{ product.stock }} in stock</p>
+        <form method="post" action="{% url 'add_to_cart' product.id %}" class="detail-buy ajax-cart-form">
+            {% csrf_token %}
+            <label>Quantity <input name="quantity" type="number" min="1" max="{{ product.stock }}" value="1"></label>
+            <button class="btn primary" type="submit">Add to cart</button>
+        </form>
+    </div>
+</section>
+<section class="band">
+    <div class="section-title"><p class="micro">Related</p><h2>You may also like</h2></div>
+    <div class="product-grid small">
+        {% for product in related_products %}{% include 'includes/product_card.html' %}{% endfor %}
+    </div>
+</section>
+{% endblock %}

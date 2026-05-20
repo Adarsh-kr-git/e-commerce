@@ -1,0 +1,12 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Order Complete | UrbanCart{% endblock %}
+
+{% block content %}
+<section class="success-panel">
+    <p class="eyebrow">Order confirmed</p>
+    <h1>Thanks, {{ order.full_name }}.</h1>
+    <p>Your order #{{ order.id }} has been placed. A confirmation for ${{ order.total }} was recorded for {{ order.email }}.</p>
+    <a class="button primary" href="{% url 'home' %}">Continue shopping</a>
+</section>
+{% endblock %}

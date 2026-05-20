@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<section class="checkout-layout"><form method="post" class="panel form-grid"><h1>Add address</h1>{% csrf_token %}{{ form.as_p }}<button class="btn primary" type="submit">Save address</button></form><aside class="panel table-list"><h2>Saved addresses</h2>{% for address in addresses %}<p>{{ address.label }} · {{ address.line_1 }} · {{ address.city }}</p>{% empty %}<p>No addresses saved.</p>{% endfor %}</aside></section>{% endblock %}

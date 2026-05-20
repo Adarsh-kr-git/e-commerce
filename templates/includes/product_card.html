@@ -1,0 +1,19 @@
+<article class="product-card">
+    <a class="product-media" href="{{ product.get_absolute_url }}">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy">
+    </a>
+    <div class="product-body">
+        <p class="micro">{{ product.category.name }}</p>
+        <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+        <p>{{ product.description|truncatewords:14 }}</p>
+        <div class="rating">★ {{ product.rating }}</div>
+        <div class="product-row">
+            <strong>${{ product.price }}</strong>
+            <form method="post" action="{% url 'add_to_cart' product.id %}" class="ajax-cart-form">
+                {% csrf_token %}
+                <input type="hidden" name="quantity" value="1">
+                <button class="round-btn" type="submit" aria-label="Add {{ product.name }} to cart">+</button>
+            </form>
+        </div>
+    </div>
+</article>

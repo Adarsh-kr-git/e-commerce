@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Cart | UrbanCart{% endblock %}
+{% block content %}
+<section class="cart-layout">
+    <div>
+        <h1>Your cart</h1>
+        {% for item in items %}
+        <article class="cart-item panel">
+            <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}">
+            <div><h2>{{ item.product.name }}</h2><p>${{ item.product.price }} each</p></div>
+            <form method="post" action="{% url 'update_cart' item.product.id %}" class="quantity-form">
+                {% csrf_token %}
+                <input name="quantity" type="number" min="0" max="{{ item.product.stock }}" value="{{ item.quantity }}">
+                <button class="btn" type="submit">Update</button>
+            </form>
+            <form method="post" action="{% url 'remove_from_cart' item.product.id %}">{% csrf_token %}<button class="btn" type="submit">Remove</button></form>
+            <strong>${{ item.line_total }}</strong>
+        </article>
+        {% empty %}
+            <div class="panel empty"><h2>Your cart is empty.</h2><a class="btn primary" href="{% url 'product_list' %}">Start shopping</a></div>
+        {% endfor %}
+    </div>
+    <aside class="summary panel">
+        <h2>Order summary</h2>
+        <p><span>Subtotal</span><strong>${{ subtotal }}</strong></p>
+        <p><span>Discount</span><strong>-${{ discount }}</strong></p>
+        <p><span>Tax</span><strong>${{ tax }}</strong></p>
+        <p><span>Shipping</span><strong>${{ shipping }}</strong></p>
+        <p class="total"><span>Total</span><strong>${{ total }}</strong></p>
+        <form method="post" action="{% url 'apply_coupon' %}" class="coupon-form">
+            {% csrf_token %}
+            <input name="code" placeholder="Coupon code">
+            <button class="btn" type="submit">Apply</button>
+        </form>
+        <a class="btn primary full" href="{% url 'checkout' %}">Checkout</a>
+    </aside>
+</section>
+{% endblock %}

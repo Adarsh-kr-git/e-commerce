@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Invoice #{{ order.id }} | UrbanCart{% endblock %}
+{% block content %}
+<section class="invoice panel">
+    <h1>Invoice #{{ order.id }}</h1>
+    <p>{{ order.full_name }} · {{ order.email }}</p>
+    {% for item in order.items.all %}
+        <p><span>{{ item.quantity }} x {{ item.product.name }}</span><strong>${{ item.line_total }}</strong></p>
+    {% endfor %}
+    <hr>
+    <p><span>Total</span><strong>${{ order.total }}</strong></p>
+</section>
+{% endblock %}

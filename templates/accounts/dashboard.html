@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<section class="page-shell"><p class="micro">Account</p><h1>Hello, {{ user.username }}</h1><div class="dashboard-grid"><a class="panel" href="{% url 'profile' %}">Profile</a><a class="panel" href="{% url 'addresses' %}">Addresses</a><a class="panel" href="{% url 'order_history' %}">Orders</a></div></section>{% endblock %}
