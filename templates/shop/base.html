@@ -5,8 +5,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}UrbanCart{% endblock %}</title>
+    <link rel="manifest" href="{% static 'ai-chatbot/manifest.webmanifest' %}">
     <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ai-chatbot.css' %}">
 </head>
 <body>
     <header class="site-header">
@@ -32,6 +34,8 @@
     <footer class="site-footer">
         <p>UrbanCart demo store built with Django, HTML, CSS, and JavaScript.</p>
     </footer>
+    {% include 'includes/ai_chatbot.html' %}
     <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/ai-chatbot.js' %}" defer></script>
 </body>
 </html>
